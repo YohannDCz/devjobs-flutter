@@ -1,28 +1,8 @@
 import 'package:devjobs/main.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:devjobs/views/input/input.dart';
 
 import 'logoswitch.dart';
-
-class Appbar extends StatelessWidget {
-  const Appbar({
-    super.key,
-    required this.search,
-  });
-
-  final void Function(String) search;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(children: [
-      appBar(),
-      Input(
-        search: search,
-      ),
-    ]);
-  }
-}
 
 // ignore: camel_case_types
 class appBar extends StatelessWidget {

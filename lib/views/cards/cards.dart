@@ -6,7 +6,7 @@ import 'card_brand.dart';
 class Cards extends StatefulWidget {
   const Cards({super.key, required this.data});
 
-  final List<dynamic>? data;
+  final List<Business>? data;
 
   @override
   State<Cards> createState() => _CardsState();
@@ -82,8 +82,8 @@ class _CardsState extends State<Cards> {
           child: ElevatedButton(
               onPressed: openContainer,
               style: ButtonStyle(
-                backgroundColor: MaterialStateProperty.all<Color>(const Color(0xFF5964E0)),
-                shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                backgroundColor: WidgetStateProperty.all<Color>(const Color(0xFF5964E0)),
+                shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                   RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(5.0),
                   ),

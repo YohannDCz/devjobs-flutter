@@ -19,7 +19,7 @@ class _SwitchButtonState extends State<SwitchButton> {
           light = value;
         });
       },
-      activeColor: const Color(0xff5964E0),
+      activeThumbColor: const Color(0xff5964E0),
       inactiveThumbColor: const Color(0xff5964E0),
       inactiveTrackColor: Colors.white,
       activeTrackColor: Colors.white,

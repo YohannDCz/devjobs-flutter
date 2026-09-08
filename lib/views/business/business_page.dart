@@ -1,7 +1,4 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../appbar/app_bar.dart';
 import '../../model/json_model.dart';
@@ -16,35 +13,22 @@ class BusinessPage extends StatefulWidget {
 }
 
 class _BusinessPageState extends State<BusinessPage> {
+  late Future<Business?> futureBusiness;
+
   @override
   void initState() {
     super.initState();
+    // Cache the future so rebuilds (e.g. window resizes) don't re-trigger
+    // the JSON load/parse on every build.
+    futureBusiness = fetchDataById(widget.id);
   }
 
   Future<Business?> fetchDataById(int id) async {
-    try {
-      // Charger le fichier JSON depuis les actifs
-      String jsonString = await rootBundle.loadString('assets/data.json');
-
-      // Convertir la chaîne JSON en une liste de map
-      List<dynamic> jsonList = json.decode(jsonString);
-
-      // Rechercher l'élément correspondant à l'ID donné
-      Map<String, dynamic>? jsonData = jsonList.firstWhere(
-        (element) => element['id'] == id,
-        orElse: () => null,
-      );
-
-      if (jsonData != null) {
-        // Créer une instance de Business à partir des données JSON
-        Business data = Business.fromJson(jsonData);
-        return data;
-      }
-    } catch (e) {
-      print('Erreur lors de la récupération des données JSON : $e');
+    final businesses = await fetchData();
+    for (final business in businesses) {
+      if (business.id == id) return business;
     }
-
-    return null; // Aucune correspondance trouvée ou erreur de traitement
+    return null;
   }
 
   @override
@@ -53,16 +37,22 @@ class _BusinessPageState extends State<BusinessPage> {
       backgroundColor: const Color(0xFFF4F6F8),
       body: ListView(children: [
         const appBar(),
-        FutureBuilder(
+        FutureBuilder<Business?>(
+          future: futureBusiness,
           builder: (context, snapshot) {
-            if (snapshot.error != null) {
+            if (snapshot.hasError) {
               return Text(snapshot.error.toString());
             }
-            return snapshot.data == null ? const CircularProgressIndicator() : Businesses(item: snapshot.data!);
+            if (snapshot.connectionState != ConnectionState.done) {
+              return const Center(child: CircularProgressIndicator());
+            }
+            final business = snapshot.data;
+            if (business == null) {
+              return const Center(child: Text('Job not found.'));
+            }
+            return Businesses(item: business);
           },
-          future: fetchDataById(widget.id),
         ),
-        // const Cta(),
       ]),
     );
   }

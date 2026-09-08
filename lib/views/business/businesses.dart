@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../model/json_model.dart';
 import 'business_card.dart';
 import 'business_description.dart';
-import 'cta.dart';
 
 class Businesses extends StatelessWidget {
   final Business item;
@@ -44,7 +43,6 @@ class Businesses extends StatelessWidget {
             children: [
               BusinessCard(item, styleText: _styleText, styleText2: _styleText2),
               BusinessDescription(item, styleText: _styleText, styleText2: _styleText2),
-              const Cta()
             ],
           ),
         ),

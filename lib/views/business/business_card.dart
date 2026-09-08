@@ -65,7 +65,7 @@ class BusinessCard extends StatelessWidget {
                               },
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: const Color(0xFFEEEFFC),
-                                primary: const Color(0xFF5964E0),
+                                foregroundColor: const Color(0xFF5964E0),
                                 elevation: 0,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(5.0),
@@ -152,7 +152,7 @@ class BusinessCard extends StatelessWidget {
                                   },
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor: const Color(0xFFEEEFFC),
-                                    primary: const Color(0xFF5964E0),
+                                    foregroundColor: const Color(0xFF5964E0),
                                     elevation: 0,
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(5.0),

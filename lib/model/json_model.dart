@@ -18,7 +18,7 @@ Future<List<Business>> fetchData() async {
 
 List<Business> dataFromJson(String str) => List<Business>.from(json.decode(str).map((x) => Business.fromJson(x)));
 
-String dataToJson(List<Business> data) => json.encode(data.map((x) => x.toJson()));
+String dataToJson(List<Business> data) => json.encode(data.map((x) => x.toJson()).toList());
 
 class Business {
   Business({
@@ -84,6 +84,7 @@ class Business {
       };
 }
 
+// ignore: constant_identifier_names
 enum Contract { FULL_TIME, PART_TIME, FREELANCE }
 
 final contractValues = EnumValues({"Freelance": Contract.FREELANCE, "Full Time": Contract.FULL_TIME, "Part Time": Contract.PART_TIME});

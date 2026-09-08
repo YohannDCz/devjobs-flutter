@@ -26,12 +26,12 @@ class SearchLeft extends StatelessWidget {
             Positioned(
               top: 28.0,
               left: 24.0,
-              // ignore: deprecated_member_use
               child: SvgPicture.asset(
                 fit: BoxFit.contain,
                 'assets/desktop/icon-search.svg',
                 width: 24.0,
                 height: 24.0,
+                // ignore: deprecated_member_use
                 color: const Color(0xff5964E0),
               ),
             ),

@@ -98,66 +98,25 @@ class BusinessDescription extends StatelessWidget {
               padding: const EdgeInsets.only(top: 32.0),
               child: Column(
                 children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text("•",
-                          style: TextStyle(
-                            color: Color(0xFF5964E0),
-                          )),
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.only(left: 32.0),
-                          child: Text(item.requirements.items[0], style: _styleText),
-                        ),
-                      )
-                    ],
-                  ),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text("•",
-                          style: TextStyle(
-                            color: Color(0xFF5964E0),
-                          )),
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.only(left: 32.0),
-                          child: Text(item.requirements.items[1], style: _styleText),
-                        ),
-                      )
-                    ],
-                  ),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text("•",
-                          style: TextStyle(
-                            color: Color(0xFF5964E0),
-                          )),
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.only(left: 32.0),
-                          child: Text(item.requirements.items[2], style: _styleText),
-                        ),
-                      )
-                    ],
-                  ),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text("•",
-                          style: TextStyle(
-                            color: Color(0xFF5964E0),
-                          )),
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.only(left: 32.0),
-                          child: Text(item.requirements.items[3], style: _styleText),
-                        ),
-                      )
-                    ],
-                  ),
+                  for (final requirement in item.requirements.items)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8.0),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text("•",
+                              style: TextStyle(
+                                color: Color(0xFF5964E0),
+                              )),
+                          Expanded(
+                            child: Padding(
+                              padding: const EdgeInsets.only(left: 32.0),
+                              child: Text(requirement, style: _styleText),
+                            ),
+                          )
+                        ],
+                      ),
+                    ),
                 ],
               ),
             ),
@@ -175,66 +134,25 @@ class BusinessDescription extends StatelessWidget {
               padding: const EdgeInsets.only(top: 32.0),
               child: Column(
                 children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text("•",
-                          style: TextStyle(
-                            color: Color(0xFF5964E0),
-                          )),
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.only(left: 32.0),
-                          child: Text(item.role.items[0], style: _styleText),
-                        ),
-                      )
-                    ],
-                  ),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text("•",
-                          style: TextStyle(
-                            color: Color(0xFF5964E0),
-                          )),
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.only(left: 32.0),
-                          child: Text(item.role.items[1], style: _styleText),
-                        ),
-                      )
-                    ],
-                  ),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text("•",
-                          style: TextStyle(
-                            color: Color(0xFF5964E0),
-                          )),
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.only(left: 32.0),
-                          child: Text(item.role.items[2], style: _styleText),
-                        ),
-                      )
-                    ],
-                  ),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text("•",
-                          style: TextStyle(
-                            color: Color(0xFF5964E0),
-                          )),
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.only(left: 32.0),
-                          child: Text(item.role.items[3], style: _styleText),
-                        ),
-                      )
-                    ],
-                  ),
+                  for (final duty in item.role.items)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8.0),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text("•",
+                              style: TextStyle(
+                                color: Color(0xFF5964E0),
+                              )),
+                          Expanded(
+                            child: Padding(
+                              padding: const EdgeInsets.only(left: 32.0),
+                              child: Text(duty, style: _styleText),
+                            ),
+                          )
+                        ],
+                      ),
+                    ),
                 ],
               ),
             ),

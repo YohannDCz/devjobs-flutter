@@ -6,7 +6,7 @@ import '../business/business_page.dart';
 import '../hexcolor.dart';
 
 class CardBrand extends StatelessWidget {
-  final dynamic item;
+  final Business item;
 
   const CardBrand({super.key, required this.item});
 
