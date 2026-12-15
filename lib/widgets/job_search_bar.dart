@@ -85,10 +85,13 @@ class _JobSearchBarState extends State<JobSearchBar> {
             child: Row(
               children: [
                 Expanded(
-                  child: _FullTimeCheckbox(
-                    value: _fullTimeOnly,
-                    label: isTablet ? 'Full Time' : 'Full Time Only',
-                    onChanged: (v) => setState(() => _fullTimeOnly = v),
+                  // Use the short label whenever the long one would not fit.
+                  child: LayoutBuilder(
+                    builder: (context, constraints) => _FullTimeCheckbox(
+                      value: _fullTimeOnly,
+                      label: isTablet || constraints.maxWidth < 190 ? 'Full Time' : 'Full Time Only',
+                      onChanged: (v) => setState(() => _fullTimeOnly = v),
+                    ),
                   ),
                 ),
                 FilledButton(onPressed: _search, child: const Text('Search')),

@@ -8,7 +8,7 @@ import 'company_logo.dart';
 class JobCard extends StatelessWidget {
   const JobCard({super.key, required this.job, this.onTap});
 
-  static const height = 253.0;
+  static const height = 270.0; // fits a two-line position title
   static const _logoSize = 50.0;
 
   final Job job;
@@ -38,15 +38,18 @@ class JobCard extends StatelessWidget {
                     children: [
                       Text('${job.postedAt}  •  ${job.contract.label}', style: text.bodyMedium),
                       const SizedBox(height: 12),
-                      Flexible(
-                        child: Text(job.position, style: text.titleLarge, maxLines: 2, overflow: TextOverflow.ellipsis),
-                      ),
+                      // Up to two lines; the location below absorbs the free space.
+                      Text(job.position, style: text.titleLarge, maxLines: 2, overflow: TextOverflow.ellipsis),
                       const SizedBox(height: 12),
                       Text(job.company, style: text.bodyMedium),
-                      const Spacer(),
-                      Text(
-                        job.location,
-                        style: const TextStyle(color: AppColors.violet, fontSize: 14, fontWeight: FontWeight.bold),
+                      Expanded(
+                        child: Align(
+                          alignment: Alignment.bottomLeft,
+                          child: Text(
+                            job.location,
+                            style: const TextStyle(color: AppColors.violet, fontSize: 14, fontWeight: FontWeight.bold),
+                          ),
+                        ),
                       ),
                     ],
                   ),
