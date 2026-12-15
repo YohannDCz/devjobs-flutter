@@ -1,114 +1,54 @@
-# Frontend Mentor - Devjobs web app solution
+# Devjobs (Flutter)
 
-This is a solution to the [Devjobs web app challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/devjobs-web-app-HuvC_LP4l). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
+A responsive job board built with Flutter, from the
+[Devjobs web app challenge](https://www.frontendmentor.io/challenges/devjobs-web-app-HuvC_LP4l) on Frontend Mentor.
 
-## Table of contents
+![Preview](./preview.jpg)
 
-- [Overview](#overview)
-  - [The challenge](#the-challenge)
-  - [Screenshot](#screenshot)
-  - [Links](#links)
-- [My process](#my-process)
-  - [Built with](#built-with)
-  - [What I learned](#what-i-learned)
-  - [Continued development](#continued-development)
-  - [Useful resources](#useful-resources)
-- [Author](#author)
-- [Acknowledgments](#acknowledgments)
+## Features
 
-**Note: Delete this note and update the table of contents based on what sections you keep.**
+- Job list with a layout for mobile (≤ 820 px), tablet (≤ 1220 px) and desktop.
+- Filter by title or company, by location, and by full-time contracts. On mobile the extra filters open in a dialog.
+- "Load More" pagination (12 jobs at a time).
+- Detail page for each job, with working "Company Site" and "Apply Now" links.
+- Light and dark mode: follows the system setting, and the header switch toggles it.
 
-## Overview
+## Project structure
 
-### The challenge
-
-Users should be able to:
-
-- View the optimal layout for each page depending on their device's screen size
-- See hover states for all interactive elements throughout the site
-- Be able to filter jobs on the index page by title, location, and whether a job is for a full-time position
-- Be able to click a job from the index page so that they can read more information and apply for the job
-- **Bonus**: Have the correct color scheme chosen for them based on their computer preferences. _Hint_: Research `prefers-color-scheme` in CSS.
-
-### Screenshot
-
-![](./screenshot.jpg)
-
-Add a screenshot of your solution. The easiest way to do this is to use Firefox to view your project, right-click the page and select "Take a Screenshot". You can choose either a full-height screenshot or a cropped one based on how long the page is. If it's very long, it might be best to crop it.
-
-Alternatively, you can use a tool like [FireShot](https://getfireshot.com/) to take the screenshot. FireShot has a free option, so you don't need to purchase it.
-
-Then crop/optimize/edit your image however you like, add it to your project, and update the file path in the image above.
-
-**Note: Delete this note and the paragraphs above when you add your screenshot. If you prefer not to add a screenshot, feel free to remove this entire section.**
-
-### Links
-
-- Solution URL: [Add solution URL here](https://your-solution-url.com)
-- Live Site URL: [Add live site URL here](https://your-live-site-url.com)
-
-## My process
-
-### Built with
-
-- Semantic HTML5 markup
-- CSS custom properties
-- Flexbox
-- CSS Grid
-- Mobile-first workflow
-- [React](https://reactjs.org/) - JS library
-- [Next.js](https://nextjs.org/) - React framework
-- [Styled Components](https://styled-components.com/) - For styles
-
-**Note: These are just examples. Delete this note and replace the list above with your own choices**
-
-### What I learned
-
-Use this section to recap over some of your major learnings while working through this project. Writing these out and providing code samples of areas you want to highlight is a great way to reinforce your own knowledge.
-
-To see how you can add code snippets, see below:
-
-```html
-<h1>Some HTML code I'm proud of</h1>
 ```
-```css
-.proud-of-this-css {
-  color: papayawhip;
-}
-```
-```js
-const proudOfThisFunc = () => {
-  console.log('🎉')
-}
+lib/
+  main.dart                 entry point
+  app.dart                  MaterialApp, light/dark theme switching
+  data/job_repository.dart  loads and caches assets/data.json
+  models/                   Job, Contract, JobSection, JobFilter
+  screens/                  home (list + search) and job detail
+  theme/                    colours, breakpoints, ThemeData
+  widgets/                  header, search bar, job card, company logo
+test/                       unit tests (models, filter, repository) and widget tests
 ```
 
-If you want more help with writing markdown, we'd recommend checking out [The Markdown Guide](https://www.markdownguide.org/) to learn more.
+## Getting started
 
-**Note: Delete this note and the content within this section and replace with your own learnings.**
+Requires Flutter 3.47 or later (it uses the `material_ui` package, which replaces `package:flutter/material.dart`).
 
-### Continued development
+```sh
+flutter pub get
+flutter run -d chrome      # or any device
+flutter analyze
+flutter test
+```
 
-Use this section to outline areas that you want to continue focusing on in future projects. These could be concepts you're still not completely comfortable with or techniques you found useful that you want to refine and perfect.
+## Deployment
 
-**Note: Delete this note and the content within this section and replace with your own plans for continued development.**
+The site is deployed on Vercel as static files: `vercel.json` serves the committed `build/web` folder.
+After changing the app, rebuild it and commit the result:
 
-### Useful resources
-
-- [Example resource 1](https://www.example.com) - This helped me for XYZ reason. I really liked this pattern and will use it going forward.
-- [Example resource 2](https://www.example.com) - This is an amazing article which helped me finally understand XYZ. I'd recommend it to anyone still learning this concept.
-
-**Note: Delete this note and replace the list above with resources that helped you during the challenge. These could come in handy for anyone viewing your solution or for yourself when you look back on this project in the future.**
+```sh
+flutter build web --release
+rm -rf build/web/canvaskit build/web/flutter.js.map   # CanvasKit is loaded from Google's CDN
+git add -f build/web
+```
 
 ## Author
 
-- Website - [Add your name here](https://www.your-site.com)
-- Frontend Mentor - [@yourusername](https://www.frontendmentor.io/profile/yourusername)
-- Twitter - [@yourusername](https://www.twitter.com/yourusername)
-
-**Note: Delete this note and add/remove/edit lines above based on what links you'd like to share.**
-
-## Acknowledgments
-
-This is where you can give a hat tip to anyone who helped you out on this project. Perhaps you worked in a team or got some inspiration from someone else's solution. This is the perfect place to give them some credit.
-
-**Note: Delete this note and edit this section's content as necessary. If you completed this challenge by yourself, feel free to delete this section entirely.**
+Yohann Di Crescenzo, [GitHub @YohannDCz](https://github.com/YohannDCz)
