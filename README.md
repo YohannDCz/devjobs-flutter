@@ -55,7 +55,7 @@ the web, Android and Linux targets on every pull request and on every push to `m
 
 ## Deployment
 
-The site is deployed on Vercel as static files: `vercel.json` serves the committed `build/web` folder.
+The site is deployed on Vercel as static files: `vercel.json` skips install and build and sets `build/web` (committed) as the output directory, with every path rewritten to `index.html`.
 After changing the app, rebuild it and commit the result:
 
 ```sh
@@ -65,6 +65,11 @@ git add -f build/web
 ```
 
 ## Changelog
+
+### 1.1.1 (17 December 2026): fix the live site
+
+- The live site returned 404: the old `vercel.json` used the legacy `builds` key with `src: "build/web"`, which matches a folder and not files, so Vercel deployed nothing. `vercel.json` now uses `outputDirectory: "build/web"` instead.
+- Checked on the Vercel preview deployment of this branch (home page and a job detail URL return 200).
 
 ### 1.1.0 (15 December 2026): cleanup, bug fixes and tests
 
