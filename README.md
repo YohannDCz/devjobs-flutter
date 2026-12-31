@@ -13,6 +13,38 @@ A responsive job board built with Flutter, from the
 - Detail page for each job, with working "Company Site" and "Apply Now" links.
 - Light and dark mode: follows the system setting, and the header switch toggles it.
 
+## Design
+
+The job list and a job page on each screen size.
+
+<p align="center">
+  <img src="docs/screenshots/responsive.jpg" alt="Devjobs on desktop, tablet and phone" width="100%">
+</p>
+
+### Desktop
+
+<p align="center">
+  <img src="docs/screenshots/desktop-1.jpg" alt="Devjobs, desktop: Job list" width="32%">
+  <img src="docs/screenshots/desktop-2.jpg" alt="Devjobs, desktop: Job page" width="32%">
+  <img src="docs/screenshots/desktop-3.jpg" alt="Devjobs, desktop: Job list, scrolled" width="32%">
+</p>
+
+### Tablet
+
+<p align="center">
+  <img src="docs/screenshots/tablet-1.jpg" alt="Devjobs, tablet: Job list" width="24%">
+  <img src="docs/screenshots/tablet-2.jpg" alt="Devjobs, tablet: Job page" width="24%">
+  <img src="docs/screenshots/tablet-3.jpg" alt="Devjobs, tablet: Job list, scrolled" width="24%">
+</p>
+
+### Mobile
+
+<p align="center">
+  <img src="docs/screenshots/mobile-1.jpg" alt="Devjobs, mobile: Job list" width="19%">
+  <img src="docs/screenshots/mobile-2.jpg" alt="Devjobs, mobile: Job page" width="19%">
+  <img src="docs/screenshots/mobile-3.jpg" alt="Devjobs, mobile: Job list, scrolled" width="19%">
+</p>
+
 ## Project structure
 
 ```
